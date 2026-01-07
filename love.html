@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bangaram❤️</title>
+<style>
+        body {
+            background-color: #fff0f3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Initial Screen */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ff4d6d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+color: white;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* Main Container */
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            display: none;
+            width: 80%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        .heart {
+color: #ff4d6d;
+            font-size: 70px;
+            animation: beat 1.2s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 { color: #590d22; font-size: 1.8rem; margin-bottom: 10px; }
+
+        #typewriter-text {
+color: #800f2f;
+            font-size: 1.1rem;
+            min-height: 50px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            position: relative;	
+            height: 60px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #c9ada7; color: white; position: absolute; }
+
+        /* Success Screen */
+        #successBox {
+            display: none;
+            text-align: center;
+            z-index: 20;
+        }
+
+        #successBox img {
+            width: 280px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+</style>
+</head>
+<body>
+
+<div id="overlay" onclick="startExperience()">
+<div class="heart">🎁</div>
+<h2>I have something to tell you...</h2>
+<p>Click to open your gift</p>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://www.chosic.com/wp-content/uploads/2021/07/Rainy-Day-Games.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="mainBox">
+<div class="heart">❤️</div>
+<h1 id="heading">Will you be mine?</h1>
+
+<div id="typewriter-text"></div>
+
+<div class="buttons">
+<button id="yesBtn" onclick="celebrate()">YES!</button>
+<button id="noBtn" onmouseover="moveButton()">NO</button>
+</div>
+</div>
+
+<div id="successBox">
+<h1 style="color: #ff4d6d;">YAY! I love you forever! ❤️</h1>
+<p>You've made this the best day ever.</p>
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5eXJ6MHg3emR6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6eGZ6ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lTQF0ODLLJHzaOBCfy/giphy.gif" alt="Happy">
+</div>
+
+<script>
+const music = document.getElementById('bgMusic');
+constpersonalMessage = "Naabangaram... eppatikinuvvunaathodeundali. You mean the world to me! ✨";
+        let i = 0;
+
+        function startExperience() {
+document.getElementById('overlay').style.display = 'none';
+document.getElementById('mainBox').style.display = 'block';
+music.volume = 0.6;
+music.play();
+typeWriter();
+        }
+
+        function typeWriter() {
+            if (i<personalMessage.length) {
+document.getElementById("typewriter-text").innerHTML += personalMessage.charAt(i);
+i++;
+setTimeout(typeWriter, 80); 
+            }
+        }
+
+        function moveButton() {
+constbtn = document.getElementById('noBtn');
+            // Logic to keep the button within screen bounds
+const x = Math.random() * (window.innerWidth - 150);
+const y = Math.random() * (window.innerHeight - 150);
+btn.style.left = x + 'px';
+btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+document.getElementById('mainBox').style.display = 'none';
+document.getElementById('successBox').style.display = 'block';
+createHearts();
+        }
+
+        function createHearts() {
+            for(let i=0; i<50; i++) {
+const heart = document.createElement('div');
+heart.innerHTML = '❤️';
+heart.style.position = 'fixed';
+heart.style.left = Math.random() * 100 + 'vw';
+heart.style.top = '100vh';
+heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+heart.style.animation = `float ${Math.random() * 3 + 2}s linear forwards`;
+document.body.appendChild(heart);
+            }
+        }
+</script>
+
+<style>
+        @keyframes float {
+            to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+</style>
+</body>
+</html>
